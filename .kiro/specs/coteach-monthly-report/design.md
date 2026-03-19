@@ -198,7 +198,7 @@ Raw CSV is parsed into `string[][]`. After `filterAndCleanData`, the array conta
 
 ### Property 3: All CSV attachments are collected from matching emails
 
-*For any* collection of GmailMessage objects that each carry one or more CSV attachments, `fetchCognosEmails` (or the attachment-collection step) should return a list whose length equals the total number of CSV attachments across all messages.
+*For any* collection of GmailMessage objects that each carry one CSV attachment, `fetchCognosEmails` (or the attachment-collection step) should return a list whose length equals the total number of CSV attachments across all messages.
 
 **Validates: Requirements 2.4**
 
