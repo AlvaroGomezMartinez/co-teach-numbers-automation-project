@@ -1,0 +1,92 @@
+Staff	Student Id	Student Name (Last, First)	Grd Lvl	Pri Dis	Sec Dis	Ter Dis	Inst Set	PPCD	PPCD SLC	Sp Cd	Birthdate	SE Entry Date	Initial ARD	Review Dt	Xfer Temp ARD	Complete Asmt Dt Spch	Lst Cmp Asmt Dt	Notice of Eval Date	Most Recent ITP DT	Rpt Sort	Count(Student Id)
+Robinson	251132	Scott, Sarah	EE	10	9.0		45	Y	3.0	2.0	2021-11-03	2025-10-30		2025-10-30			2025-10-02			Scott, Sarah	
+Clark	286196	Brown, Christopher	PK	14	9.0		40	Y	1.0	2.0	2021-02-10	2025-08-11		2025-05-28			2024-05-20			Brown, Christopher	
+Smith	481657	Anderson, Thomas	02	10	9.0		44			2.0	2018-07-16	2025-08-11		2025-05-16	2022-06-01		2024-09-30			Anderson, Thomas	
+Harris	801300	Sanchez, Jennifer	05	10			40				2015-02-17	2025-08-11		2025-04-25	2024-01-25		2025-04-25			Sanchez, Jennifer	
+Scott	164873	Hill, John	01	10	9.0		41			2.0	2019-08-01	2025-08-11		2025-04-24			2025-04-24			Hill, John	
+Lee	559190	Hernandez, Karen	04	8			41				2015-10-21	2025-08-11		2025-11-05	2025-08-11		2025-10-14			Hernandez, Karen	
+Miller	376510	Brown, Lisa	04	10	6.0	9.0	44			2.0	2016-03-08	2025-08-11		2025-11-03	2022-11-04		2024-11-06			Brown, Lisa	
+Sanchez	868336	Allen, Mark	05	10			40				2014-11-29	2025-08-11		2025-12-17			2024-11-29			Allen, Mark	
+Lee	506272	Moore, James	03	8			41				2016-10-28	2025-12-17			2026-01-13					Moore, James	
+Johnson	350448	Smith, Thomas	EE	9			45	Y	3.0	2.0	2021-07-29	2025-08-11		2025-05-09			2024-06-11			Smith, Thomas	
+Lee	364905	Thomas, John	EE	9			45	Y	3.0	2.0	2021-07-29	2025-08-11		2025-05-09			2024-06-11			Thomas, John	
+Moore	919589	Gonzalez, William	04	2			41				2015-07-08	2025-11-06		2026-01-13	2025-11-13		2024-11-05			Gonzalez, William	
+Garcia	396315	Perez, Robert	02	9			0			1.0	2018-04-18	2025-08-11		2025-11-03	2024-09-20		2024-04-15			Perez, Robert	
+Martinez	267476	Clark, John	05	8	9.0		40			2.0	2014-08-13	2025-08-11		2025-05-16	2024-09-20		2025-05-16			Clark, John	
+White	258094	Sanchez, Linda	01	10	9.0		41			2.0	2018-10-25	2025-08-11		2025-05-07			2024-05-24			Sanchez, Linda	
+Young	478059	Hill, Richard	05	8	9.0	2.0	40			2.0	2015-05-20	2025-08-11		2026-02-04			2026-02-04			Hill, Richard	
+Davis	455359	Anderson, Jennifer	02	9			0			1.0	2017-12-02	2025-08-11		2025-11-19	2024-09-26		2024-12-10			Anderson, Jennifer	
+Williams	665926	Sanchez, Mark	03	10	2.0	9.0	41			2.0	2017-03-08	2026-01-13			2026-01-13					Sanchez, Mark	
+Martin	953683	Jackson, James	01	9			41			2.0	2019-07-07	2025-08-11		2025-05-21			2025-05-21			Jackson, James	
+Allen	374079	Anderson, Elizabeth	03	6			44				2017-03-21	2025-10-16		2025-10-16			2025-09-19			Anderson, Elizabeth	
+Torres	369757	Perez, Barbara	04	7	2.0		41				2015-08-23	2025-08-11		2025-03-19			2025-02-18			Perez, Barbara	
+Harris	771443	Thomas, Christopher	PK	9			40	Y	1.0	2.0	2021-08-09	2025-08-11		2025-05-28			2024-06-20			Thomas, Christopher	
+Rodriguez	157302	Wright, Michael	02	9			0			1.0	2017-11-17	2025-08-11		2025-05-20			2024-09-26			Wright, Michael	
+Robinson	404292	Wright, Richard	04	8			41				2016-04-12	2025-08-11		2025-11-21	2024-05-27		2024-01-07			Wright, Richard	
+Ramirez	389287	Ramirez, Michael	03	10	6.0	9.0	44			2.0	2017-03-17	2025-08-11		2025-11-19			2025-11-19			Ramirez, Michael	
+Nguyen	670878	Smith, William	01	10	9.0		40			2.0	2019-04-26	2025-08-11		2026-01-28			2025-02-10			Smith, William	
+Harris	156459	Miller, Susan	01	9			0			1.0	2019-06-03	2025-09-03		2025-09-29	2025-09-03		2024-04-01			Miller, Susan	
+Robinson	831882	Thompson, Jennifer	EE	9			0	Y	3.0	1.0	2022-02-16	2025-08-11		2025-05-22			2025-05-01			Thompson, Jennifer	
+Anderson	893504	Jackson, Mark	05	6	2.0	9.0	44			2.0	2014-12-23	2025-08-11		2025-03-19			2025-03-19			Jackson, Mark	
+Allen	213533	Hernandez, Betty	EE	10	9.0		45	Y	3.0	2.0	2022-03-10	2025-08-11		2025-05-14			2025-05-14			Hernandez, Betty	
+Taylor	725067	King, James	01	10	9.0		44			2.0	2018-11-22	2025-08-11		2025-10-02			2025-10-02			King, James	
+Taylor	492999	Taylor, William	03	8			41				2016-11-28	2025-10-08		2025-10-08			2025-09-12			Taylor, William	
+Hernandez	533452	King, Lisa	05	8			41				2015-07-29	2025-08-11		2025-05-28			2023-09-06			King, Lisa	
+Jones	248205	Garcia, Lisa	EE	10	9.0		45	Y	3.0	2.0	2021-10-14	2025-08-11		2025-05-15			2024-06-12			Garcia, Lisa	
+Lopez	956451	Allen, Thomas	02	9			0			1.0	2017-11-30	2025-08-11		2025-12-11			2024-01-16			Allen, Thomas	
+Allen	518955	Garcia, Lisa	KG	9			0			1.0	2020-05-06	2025-08-11		2025-05-20			2024-05-29			Garcia, Lisa	
+Sanchez	889394	Walker, Sarah	03	9			44			2.0	2017-05-23	2025-08-11		2025-10-23			2020-05-20			Walker, Sarah	
+Garcia	747574	Perez, David	KG	14	9.0		45			2.0	2020-04-18	2025-08-11		2025-12-03	2024-09-20		2023-06-29			Perez, David	
+Davis	102130	Flores, Michael	EE	9			0	Y	6.0	1.0	2021-09-30	2025-09-04		2025-08-20			2025-05-30			Flores, Michael	
+Gonzalez	593134	Clark, Elizabeth	PK	10	9.0		40	Y	1.0	2.0	2021-04-07	2025-08-11		2025-03-07			2024-03-04			Clark, Elizabeth	
+Martinez	890705	Ramirez, Sarah	05	8	9.0		0			2.0	2015-04-18	2025-11-19		2025-11-19	2023-09-08		2025-05-29			Ramirez, Sarah	
+Brown	148885	Young, John	PK	14	9.0		40	Y	1.0	2.0	2020-10-23	2025-08-11		2025-03-04			2024-02-09			Young, John	
+Walker	496355	Martinez, Matthew	PK	9	2.0		40	Y	1.0	2.0	2020-09-09	2025-08-11		2026-02-03			2025-01-13			Martinez, Matthew	
+Smith	906162	King, Margaret	KG	6	9.0		41			2.0	2020-01-03	2025-08-11		2025-10-01			2025-10-01			King, Margaret	
+Flores	766733	Wilson, Daniel	01	10	9.0		44			2.0	2019-04-25	2025-08-11		2026-01-08			2024-02-07			Wilson, Daniel	
+Smith	119552	Rodriguez, Barbara	01	9			0			1.0	2018-09-26	2025-10-30		2025-12-11	2025-10-30		2025-05-05			Rodriguez, Barbara	
+Clark	270315	Moore, Michael	04	8	9.0		41			2.0	2016-04-01	2025-08-11		2025-04-24			2024-05-29			Moore, Michael	
+White	941872	Ramirez, Mark	04	7	2.0	9.0	41			2.0	2016-04-19	2025-09-08		2026-02-25	2025-09-08		2026-02-12			Ramirez, Mark	
+King	926454	Clark, Thomas	04	2			41				2016-01-29	2025-08-11		2025-03-20			2023-05-30			Clark, Thomas	
+Allen	761506	Moore, Daniel	05	9			0			1.0	2014-10-20	2025-08-11		2026-02-06			2023-04-26			Moore, Daniel	
+Taylor	831659	Hernandez, Margaret	03	10	9.0		40			2.0	2017-02-09	2025-08-11	2020-02-05	2025-10-31		2020-01-06	2025-10-31			Hernandez, Margaret	
+Lee	541256	Robinson, Susan	01	10	9.0		41			2.0	2019-01-16	2025-08-11		2026-02-11			2024-04-08			Robinson, Susan	
+Lopez	816589	Lewis, Nancy	EE	10	9.0		45	Y	3.0	2.0	2022-04-01	2025-12-12		2025-12-12			2025-02-28			Lewis, Nancy	
+Moore	922554	Lee, William	EE	10	9.0		45	Y	3.0	2.0	2022-01-06	2025-08-11		2025-12-11			2024-12-11			Lee, William	
+Thompson	504152	White, Linda	PK	9			0	Y	5.0	1.0	2021-07-16	2025-11-07		2025-12-11	2025-11-07		2024-11-11			White, Linda	
+Anderson	696344	Anderson, Margaret	PK	12	9.0		43	Y	5.0	2.0	2021-07-16	2025-11-07		2025-12-11	2025-11-03		2024-11-06			Anderson, Margaret	
+Flores	130754	Sanchez, Nancy	PK	14	9.0		40	Y	1.0	2.0	2021-07-12	2025-08-11		2025-05-08			2024-06-13			Sanchez, Nancy	
+Jackson	765971	Wright, Christopher	04	2	8.0	9.0	41			2.0	2016-01-25	2025-08-11		2026-02-11	2024-03-18		2026-02-02			Wright, Christopher	
+Williams	363651	Hill, Mark	02	9			0			1.0	2017-11-23	2025-08-11		2025-05-23	2025-05-16		2024-08-20			Hill, Mark	
+Thomas	533745	Nguyen, Sarah	EE	9			0	Y	6.0	1.0	2022-11-22	2025-12-04		2025-11-06			2025-10-22			Nguyen, Sarah	
+Walker	428898	Hill, David	03	9			0			1.0	2016-12-24	2025-08-11		2025-05-14			2025-05-14			Hill, David	
+Wright	637462	Wilson, Linda	05	8	9.0		41			2.0	2014-12-15	2025-08-11		2025-05-27			2024-09-25			Wilson, Linda	
+Gonzalez	318630	Wilson, Patricia	05	8	9.0		41			2.0	2014-06-12	2025-08-11		2025-08-20			2025-05-14			Wilson, Patricia	
+Thomas	370278	Wright, Linda	04	9			0			1.0	2015-06-06	2025-10-06		2025-10-01			2025-09-12			Wright, Linda	
+Johnson	956535	Hill, John	PK	9			40	Y	1.0	2.0	2020-09-30	2025-08-11		2025-05-12			2023-06-13			Hill, John	
+Wright	323454	Rodriguez, Anthony	EE	9			0	Y	5.0	1.0	2022-03-01	2025-08-11		2026-01-12			2025-02-04			Rodriguez, Anthony	
+Sanchez	974850	Young, Jennifer	03	10	2.0	9.0	40			2.0	2017-02-01	2025-08-11		2025-05-28	2024-09-18		2025-05-28			Young, Jennifer	
+Lee	609553	Harris, Elizabeth	03	8	9.0		41			2.0	2016-09-16	2025-08-11		2025-09-24			2025-09-10			Harris, Elizabeth	
+Torres	882150	Hernandez, Mary	02	10	9.0		44			2.0	2018-02-27	2025-08-11		2025-12-18			2025-12-18			Hernandez, Mary	
+Hill	204856	Lee, William	02	10	9.0		40			2.0	2018-07-07	2025-08-11		2025-05-14			2025-05-12			Lee, William	
+Hernandez	368845	Thomas, Mary	EE	9			40	Y	1.0	2.0	2022-08-12	2025-09-19		2025-06-12			2025-06-04			Thomas, Mary	
+Moore	941530	Gonzalez, Mary	01	1	9.0		40			2.0	2019-04-29	2026-01-08		2025-12-17			2025-11-19			Gonzalez, Mary	
+Williams	995526	Hill, Michael	04	9			0			1.0	2016-07-28	2025-09-18		2025-09-24			2025-08-27			Hill, Michael	
+Allen	137748	Clark, Sarah	EE	10	9.0		40	Y	1.0	2.0	2022-06-24	2025-12-18		2026-01-16	2025-12-08		2025-12-01			Clark, Sarah	
+Martinez	905283	Thomas, Nancy	05	8			41				2014-09-22	2025-08-11		2025-03-18			2025-02-18			Thomas, Nancy	
+Flores	343944	Martin, Michael	01	9			0			1.0	2019-08-30	2025-08-11		2025-10-23	2024-10-04		2024-10-31			Martin, Michael	
+Jones	303803	Rodriguez, Mary	03	10	6.0	9.0	40			2.0	2016-10-16	2025-08-11		2025-05-21			2025-04-24			Rodriguez, Mary	
+Taylor	437599	Jones, Sarah	04	8	9.0		40			2.0	2016-01-24	2025-08-29		2025-09-10	2024-09-03		2024-01-17			Jones, Sarah	
+Rodriguez	705254	Taylor, Jennifer	02	10	9.0		44			2.0	2018-06-13	2025-08-13		2025-11-07	2025-08-13		2023-01-20			Taylor, Jennifer	
+Scott	237261	Sanchez, Margaret	EE	10	9.0		45	Y	3.0	2.0	2022-12-24	2026-01-06		2025-12-24			2025-11-20			Sanchez, Margaret	
+Lopez	162578	Hill, Matthew	03	6	9.0		44			2.0	2017-04-23	2025-08-11		2025-12-05			2025-11-12			Hill, Matthew	
+Rodriguez	930791	Allen, Michael	KG	12	9.0		44			2.0	2019-12-12	2025-08-11		2025-05-28			2025-05-27			Allen, Michael	
+Johnson	532660	Flores, Daniel	02	10	9.0		44			2.0	2017-12-29	2025-08-11		2025-05-22	2023-08-25		2024-05-29			Flores, Daniel	
+Thompson	299204	Scott, Daniel	EE	10	9.0		45	Y	3.0	2.0	2020-09-30	2025-08-11		2025-05-07			2024-09-18			Scott, Daniel	
+Sanchez	236723	Walker, Thomas	02	6	10.0	9.0	44			2.0	2018-02-04	2025-08-11		2025-05-01			2024-05-30			Walker, Thomas	
+Ramirez	495593	Brown, Donald	EE	9			40	Y	1.0	2.0	2022-01-15	2025-08-11		2025-12-19			2024-12-09			Brown, Donald	
+Hernandez	473790	Moore, Karen	EE	9			40	Y	1.0	2.0	2023-01-16	2026-01-21		2026-01-12			2025-12-10			Moore, Karen	
+Thompson	317800	Perez, Susan	05	6			41				2015-08-23	2025-08-11		2025-09-22			2023-09-19			Perez, Susan	
+Perez	743096	Anderson, John	04	9			0			1.0	2015-09-02	2025-08-11		2025-10-03	2024-01-25		2024-10-17			Anderson, John	
+Martin	844679	Ramirez, Anthony	02	7	2.0	9.0	42			2.0	2017-10-27	2025-08-11		2025-12-19			2023-12-11			Ramirez, Anthony	
+Wilson	349344	Walker, Elizabeth	04	8			40				2016-08-23	2025-08-11		2025-03-27			2023-09-18			Walker, Elizabeth	91.0
