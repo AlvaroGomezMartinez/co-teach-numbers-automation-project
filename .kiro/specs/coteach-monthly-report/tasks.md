@@ -11,57 +11,57 @@ Implement a single Google Apps Script file (`Code.js`) that automates monthly Co
   - Create `__tests__/coTeachReport.test.js` with Jest + fast-check imports and a placeholder test to confirm the test harness runs
   - _Requirements: 1.4, 3.2_
 
-- [ ] 2. Implement `parseTsv(tsvText)`
+- [x] 2. Implement `parseTsv(tsvText)`
   - Write a TSV parser that splits on tab characters (`\t`) and handles CRLF/LF line endings. Note: Cognos exports are tab-delimited despite the `.csv` extension.
   - Return a `string[][]` (rows × columns)
   - _Requirements: 2.4_
 
-  - [ ]* 2.1 Write unit tests for `parseTsv`
+  - [x] 2.1 Write unit tests for `parseTsv`
     - Cover: tab-delimited fields, empty fields, single-row input, CRLF line endings, quoted fields
     - _Requirements: 2.4_
 
-  - [ ]* 2.2 Write property test for `parseTsv` round-trip consistency
+  - [x] 2.2 Write property test for `parseTsv` round-trip consistency
     - **Property 5 (partial): any TSV dataset parsed by `parseTsv` produces a 2D array where every row has the same column count as the header**
     - **Validates: Requirements 2.4**
 
-- [ ] 3. Implement `deriveCampusName(filename)`
+- [x] 3. Implement `deriveCampusName(filename)`
   - Extract the Campus_Word (text before first hyphen, trimmed) and case-insensitively match it against the leading word of each `CAMPUS_LIST` entry
   - Return the canonical Campus_Name string, or `null` if no match
   - _Requirements: 3.1, 3.2, 3.3_
 
-  - [ ]* 3.1 Write unit tests for `deriveCampusName`
+  - [x] 3.1 Write unit tests for `deriveCampusName`
     - Cover: exact match, uppercase filename, lowercase filename, no match, filename with no hyphen, filename with leading/trailing spaces
     - _Requirements: 3.1, 3.2, 3.3_
 
-  - [ ]* 3.2 Write property test for `deriveCampusName` — Property 4
+  - [x] 3.2 Write property test for `deriveCampusName` — Property 4
     - **Property 4: Campus_Word extraction and case-insensitive matching**
     - Generate random casing variants of campus leading words → verify canonical name returned; generate random non-campus strings → verify `null`
     - **Validates: Requirements 3.1, 3.2**
 
-- [ ] 4. Implement `filterAndCleanData(rows)`
+- [x] 4. Implement `filterAndCleanData(rows)`
   - Filter rows where column H (`INST_SET_COL`) value is in `VALID_INST_SETS` ("40", "41", "42"); always keep the header row
   - Remove columns at indices `COL_RPT_SORT` (20) and `COL_COUNT_STU` (21) from every row after filtering
   - Return header + matching data rows as `string[][]`
   - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5_
 
-  - [ ]* 4.1 Write unit tests for `filterAndCleanData`
+  - [x] 4.1 Write unit tests for `filterAndCleanData`
     - Cover: all rows valid, no rows valid (header only), mixed rows, correct column removal, column indices resolved against original layout
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5_
 
-  - [ ]* 4.2 Write property test for row filtering — Property 5
+  - [x] 4.2 Write property test for row filtering — Property 5
     - **Property 5: Row filtering retains only valid Inst Set values**
     - Generate random CSV datasets with arbitrary Inst Set values → verify every output data row has Inst Set in {"40", "41", "42"}
     - **Validates: Requirements 4.1**
 
-  - [ ]* 4.3 Write property test for column removal — Property 6
+  - [x] 4.3 Write property test for column removal — Property 6
     - **Property 6: Column removal eliminates Rpt Sort and Count(Student Id)**
     - Generate random CSV datasets → verify output header contains neither "Rpt Sort" nor "Count(Student Id)" and has exactly 2 fewer columns than input
     - **Validates: Requirements 4.2, 4.3**
 
-- [ ] 5. Checkpoint — Ensure all tests pass
+- [x] 5. Checkpoint — Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 6. Implement `writeToSheet(sheet, data)`
+- [x] 6. Implement `writeToSheet(sheet, data)`
   - Write the 2D array to the sheet starting at A1 using `sheet.getRange(1, 1, data.length, data[0].length).setValues(data)`
   - _Requirements: 5.1, 5.2_
 
@@ -70,7 +70,7 @@ Implement a single Google Apps Script file (`Code.js`) that automates monthly Co
     - Generate random filtered datasets → verify the array passed to `setValues` has the header at index 0 followed by all data rows in original order with no gaps
     - **Validates: Requirements 5.1, 5.2**
 
-- [ ] 7. Implement `createReportFile(monthName)`
+- [x] 7. Implement `createReportFile(monthName)`
   - Create a new Google Sheets file in `DRIVE_FOLDER_ID` named `"<monthName> CoTeach Numbers"`
   - Pre-create all 9 campus sheets from `CAMPUS_LIST` and delete the default blank sheet
   - Return the `Spreadsheet` object
@@ -81,7 +81,7 @@ Implement a single Google Apps Script file (`Code.js`) that automates monthly Co
     - Generate random month name strings → verify the name passed to file creation equals `"<month> CoTeach Numbers"`
     - **Validates: Requirements 1.2**
 
-- [ ] 8. Implement `fetchCognosEmails(triggerDate)`
+- [x] 8. Implement `fetchCognosEmails(triggerDate)`
   - Build the Gmail search query with `label:` and `after:`/`before:` date tokens bounding the query to the single trigger calendar day
   - Search using `GmailApp.search(query)`, collect all messages from matching threads, and return only those with at least one CSV attachment
   - Return `GmailMessage[]` (empty array if none found)
@@ -101,7 +101,7 @@ Implement a single Google Apps Script file (`Code.js`) that automates monthly Co
     - Generate random arrays of mock `GmailMessage` objects with varying CSV attachment counts → verify total collected equals sum of all CSV attachments across all messages
     - **Validates: Requirements 2.4**
 
-- [ ] 9. Implement `sendCompletionEmail(monthName, fileUrl, missingCampuses)`
+- [x] 9. Implement `sendCompletionEmail(monthName, fileUrl, missingCampuses)`
   - Compose and send the completion email to `RECIPIENT_EMAIL`
   - Body must include the month name, the file URL as a clickable link, and either an "all campuses processed" message or a list of each missing campus name
   - Use `MailApp.sendEmail` (or `GmailApp.sendEmail`)
@@ -121,10 +121,10 @@ Implement a single Google Apps Script file (`Code.js`) that automates monthly Co
     - Generate random non-empty subsets of campus names → verify every campus name appears as a substring in the composed email body
     - **Validates: Requirements 7.5**
 
-- [ ] 10. Checkpoint — Ensure all tests pass
+- [x] 10. Checkpoint — Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 11. Implement `generateCoTeachReport()` entry point
+- [x] 11. Implement `generateCoTeachReport()` entry point
   - Determine `triggerDate` (today) and derive `monthName`
   - Call `fetchCognosEmails`; if empty, log and return
   - Call `createReportFile(monthName)` inside a try/catch; terminate on failure
@@ -139,7 +139,7 @@ Implement a single Google Apps Script file (`Code.js`) that automates monthly Co
     - Generate random subsets of `CAMPUS_LIST` as "received" → verify `missingCampuses` equals `CAMPUS_LIST` minus the received set
     - **Validates: Requirements 6.2, 6.4**
 
-- [ ] 12. Final checkpoint — Ensure all tests pass
+- [x] 12. Final checkpoint — Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
