@@ -26,8 +26,11 @@ Thumbs.db
 
 # Test files
 test/**
+__tests__/**
 *.test.js
 *.spec.js
+**/*.test.js
+**/*.spec.js
 
 # Build output
 dist/**
