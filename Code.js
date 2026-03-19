@@ -19,6 +19,18 @@ const CAMPUS_LIST = [
   "McDermott 158"
 ];
 
+const CAMPUS_CONFIG = [
+  { displayName: "Boone*",     sheetName: "Boone 125",     row: 5  },
+  { displayName: "Cable",      sheetName: "Cable 101",     row: 6  },
+  { displayName: "Forester*",  sheetName: "Forester 141",  row: 7  },
+  { displayName: "Galm",       sheetName: "Galm 144",      row: 8  },
+  { displayName: "Helotes",    sheetName: "Helotes 104",   row: 9  },
+  { displayName: "Howsman",    sheetName: "Howsman 119",   row: 10 },
+  { displayName: "Kuentz*",    sheetName: "Kuentz 191",    row: 11 },
+  { displayName: "Los Reyes",  sheetName: "Los_Reyes 236", row: 12 },
+  { displayName: "McDermott*", sheetName: "McDermott 158", row: 13 },
+];
+
 /**
  * Parses raw TSV (tab-separated values) text into a 2D array of strings.
  * Despite the .csv extension, Cognos exports are tab-delimited.
@@ -238,7 +250,7 @@ function fetchCognosEmails(triggerDate) {
  */
 function buildEmailBody(monthName, fileUrl, missingCampuses) {
   const campusSection = missingCampuses.length === 0
-    ? "<p>Overall status of the report: All available campus email data was processed.</p>"
+    ? "<p>Overall status of the report: All available campus email data was processed successfully.</p>"
     : "<p>NOTE: The following campuses were missing emails so their data sheets are blank:</p><ul>"
       + missingCampuses.map(c => `<li>${c}</li>`).join("")
       + "</ul>";
@@ -298,6 +310,7 @@ function generateCoTeachReport() {
   // 3. Process each message and its attachments
   const processedCampuses = [];
   const skippedFiles = [];
+  const unfilteredCounts = {};  // campusName → total row count before filtering
 
   for (const message of messages) {
     const attachments = message.getAttachments();
@@ -323,6 +336,9 @@ function generateCoTeachReport() {
           continue;
         }
 
+        // Track unfiltered row count (all data rows before filtering)
+        unfilteredCounts[campusName] = rows.length - 1;  // exclude header
+
         // Filter and clean data
         const cleanedData = filterAndCleanData(rows);
 
@@ -343,6 +359,9 @@ function generateCoTeachReport() {
       }
     }
   }
+
+  // 3.5. Generate the "Updated Target Ratios" sheet (operates on the same spreadsheet)
+  generateUpdatedTargetRatiosSheet(spreadsheet, unfilteredCounts);
 
   // 4. Determine missing campuses
   const missingCampuses = CAMPUS_LIST.filter(c => !processedCampuses.includes(c));
@@ -365,6 +384,71 @@ function generateCoTeachReport() {
   sendCompletionEmail(monthName, spreadsheet.getUrl(), missingCampuses);
 }
 
+/**
+ * Creates (or recreates) the "Updated Target Ratios" sheet as the first tab
+ * in the active spreadsheet, populated with campus counts and staffing ratios.
+ */
+function generateUpdatedTargetRatiosSheet(ss, unfilteredCounts) {
+  if (!ss) {
+    ss = SpreadsheetApp.getActiveSpreadsheet();
+  }
+  unfilteredCounts = unfilteredCounts || {};
+
+  // Delete existing sheet if present
+  var existing = ss.getSheetByName("Updated Target Ratios");
+  if (existing) {
+    ss.deleteSheet(existing);
+  }
+
+  // Insert new sheet at position 0 (first tab)
+  var sheet = ss.insertSheet("Updated Target Ratios", 0);
+
+  // Header row 1: merge A1:G1, set value, font size 18, bold
+  var header1 = sheet.getRange("A1:G1");
+  header1.merge();
+  header1.setValue("1:15 students for Elementary- 1 Co- Teacher");
+  header1.setFontSize(18);
+  header1.setFontWeight("bold");
+  header1.setHorizontalAlignment("center");
+
+  // Header row 2: merge A2:G2, set value, font size 18, bold
+  var header2 = sheet.getRange("A2:G2");
+  header2.merge();
+  header2.setValue("Elementary Only: Every 30 students- 1 IA");
+  header2.setFontSize(18);
+  header2.setFontWeight("bold");
+  header2.setHorizontalAlignment("center");
+
+  // Column headers in row 4
+  var headers = ["Campus", "Numbers", "Teachers", "1/15", "IAs", "1/30", "Total SE"];
+  for (var i = 0; i < headers.length; i++) {
+    sheet.getRange(4, i + 1).setValue(headers[i]);
+  }
+  // Center-align B4:G4
+  sheet.getRange("B4:G4").setHorizontalAlignment("center");
+
+  // Campus data rows (rows 5–13)
+  for (var c = 0; c < CAMPUS_CONFIG.length; c++) {
+    var entry = CAMPUS_CONFIG[c];
+
+    // Column A: campus display name
+    sheet.getRange(entry.row, 1).setValue(entry.displayName);
+
+    // Column B: =count('<sheetName>'!B2:B) formula
+    sheet.getRange(entry.row, 2).setFormula("=count('" + entry.sheetName + "'!B2:B)");
+
+    // Column D: =Bn/15 co-teacher ratio formula
+    sheet.getRange(entry.row, 4).setFormula("=B" + entry.row + "/15");
+
+    // Column F: =Bn/30 IA ratio formula
+    sheet.getRange(entry.row, 6).setFormula("=B" + entry.row + "/30");
+
+    // Column G: Total SE — unfiltered student count (before Inst Set filtering)
+    var totalSE = unfilteredCounts[entry.sheetName] || 0;
+    sheet.getRange(entry.row, 7).setValue(totalSE);
+  }
+}
+
 // Export for Jest (no-op in GAS environment)
 if (typeof module !== "undefined") {
   module.exports = {
@@ -378,6 +462,8 @@ if (typeof module !== "undefined") {
     buildEmailBody,
     sendCompletionEmail,
     generateCoTeachReport,
+    generateUpdatedTargetRatiosSheet,
     CAMPUS_LIST,
+    CAMPUS_CONFIG,
   };
 }
