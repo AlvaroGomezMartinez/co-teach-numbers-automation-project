@@ -37,7 +37,7 @@ flowchart TD
 
 ### Key Design Decisions
 
-- **No external libraries**: GAS does not support npm packages, so CSV parsing is implemented manually using a simple RFC-4180-aware line/field splitter.
+- **Tab-separated parsing**: Despite the `.csv` extension, Cognos exports are tab-delimited (TSV). `parseTsv` splits on `\t` rather than commas.
 - **Single file**: All logic lives in `Code.js` to keep the unbound script simple and deployable via clasp.
 - **Fail-fast on file creation, skip-and-continue on per-campus errors**: If the Sheets file cannot be created, the script terminates. Errors on individual campus attachments are logged and skipped so other campuses are not affected.
 - **Column indices resolved against original layout**: Row filtering happens first; column removal uses the original CSV column positions (U = index 20, V = index 21, 0-based).
@@ -78,12 +78,12 @@ createReportFile(monthName)
   → Spreadsheet
 ```
 
-### `parseCsv(csvText: string): string[][]`
+### `parseTsv(tsvText: string): string[][]`
 
-Parses raw CSV text into a 2D array of strings. Handles quoted fields and embedded commas. Returns rows as arrays of cell values.
+Parses raw TSV (tab-separated values) text into a 2D array of strings. Despite having a `.csv` extension, Cognos exports are tab-delimited. Handles quoted fields and CRLF/LF line endings. Returns rows as arrays of cell values.
 
 ```
-parseCsv(csvText)
+parseTsv(tsvText)
   → string[][]
 ```
 
